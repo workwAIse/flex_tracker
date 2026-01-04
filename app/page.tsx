@@ -3,6 +3,9 @@ import { redirect } from 'next/navigation'
 import Dashboard from '@/components/Dashboard'
 import AuthButton from '@/components/AuthButton'
 
+// Force dynamic rendering since we use Supabase server client
+export const dynamic = 'force-dynamic'
+
 export default async function HomePage() {
   const supabase = await createClient()
   const {

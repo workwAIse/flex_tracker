@@ -5,6 +5,9 @@ import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
 import type { Exercise, VideoConfig } from '@/types/database'
 
+// Force dynamic rendering to prevent build-time Supabase client creation
+export const dynamic = 'force-dynamic'
+
 // Helper functions to convert between seconds and MM:SS format
 const secondsToMMSS = (seconds: number): string => {
   const mins = Math.floor(seconds / 60)
